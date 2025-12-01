@@ -3,55 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Página en GitHub Pages</title>
+    <title>Página Animada</title>
 
     <style>
+        /* Fondo animado */
         body {
             margin: 0;
             padding: 0;
             font-family: "Segoe UI", Arial, sans-serif;
-            background: linear-gradient(135deg, #7ec8e3, #e8a0c7);
+            background: linear-gradient(135deg, #6ec1e4, #f48fb1);
+            background-size: 300% 300%;
+            animation: gradientMove 10s ease infinite;
             color: #333;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         header {
             text-align: center;
-            padding: 60px 20px;
+            padding: 70px 20px;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
         }
 
         h1 {
             font-size: 3rem;
-            margin-bottom: 10px;
             color: white;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            transform: translateY(-20px);
+            animation: slideDown 1.2s ease forwards;
+        }
+
+        @keyframes slideDown {
+            to { transform: translateY(0); }
         }
 
         p.subtitle {
             font-size: 1.2rem;
-            color: #fdfdfd;
-            max-width: 600px;
-            margin: 0 auto;
+            color: #ffffff;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 0.5s;
         }
 
+        /* Contenedor */
         .container {
             max-width: 900px;
             margin: 40px auto;
             padding: 20px;
         }
 
+        /* Tarjetas animadas */
         .card {
             background: white;
             border-radius: 12px;
             padding: 25px;
             margin-bottom: 20px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease forwards;
         }
 
-        .card h2 {
-            margin-top: 0;
-            color: #444;
+        .card:nth-child(1) { animation-delay: 0.4s; }
+        .card:nth-child(2) { animation-delay: 0.8s; }
+        .card:nth-child(3) { animation-delay: 1.2s; }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
+        /* Botón animado */
         .btn {
             display: inline-block;
             background: #ff6fa8;
@@ -60,20 +94,22 @@
             border-radius: 8px;
             text-decoration: none;
             font-weight: bold;
-            transition: 0.3s;
+            transition: transform 0.3s ease, background 0.3s;
         }
 
         .btn:hover {
             background: #ff4f90;
+            transform: scale(1.08);
         }
 
         footer {
             text-align: center;
             padding: 20px;
-            margin-top: 40px;
             color: white;
-            font-size: 0.9rem;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 1.5s;
         }
     </style>
 </head>
@@ -81,45 +117,35 @@
 <body>
 
     <header>
-        <h1>Bienvenidos a mi Página Web</h1>
-        <p class="subtitle">
-            Esta es una versión más elaborada y bonita creada para mi práctica de despliegue en GitHub Pages.
-        </p>
+        <h1>Página con Animaciones </h1>
+        <p class="subtitle">Una página sencilla, moderna y animada creada para práctica.</p>
     </header>
 
     <div class="container">
 
         <div class="card">
-            <h2>🌐 ¿Qué es esta página?</h2>
-            <p>
-                Esta página fue desplegada utilizando <b>GitHub Pages</b>, un servicio gratuito
-                que permite publicar sitios web estáticos directamente desde un repositorio en GitHub.
-            </p>
+            <h2> Fondo Animado</h2>
+            <p>El fondo cambia suavemente gracias a una animación con CSS.</p>
         </div>
 
         <div class="card">
-            <h2>✨ Características</h2>
-            <ul>
-                <li>Diseño moderno con fondo degradado</li>
-                <li>Tarjetas con sombras</li>
-                <li>Botones interactivos</li>
-                <li>Totalmente responsiva (se adapta al móvil)</li>
-            </ul>
+            <h2> Tarjetas Animadas</h2>
+            <p>Las tarjetas aparecen con una animación suave de entrada.</p>
         </div>
 
         <div class="card">
-            <h2>📁 Enlace al Repositorio</h2>
-            <p>Puedes ver el código fuente directamente en mi repositorio de GitHub:</p>
+            <h2> Botón Animado</h2>
+            <p>Un botón bonito que se agranda al pasar el mouse:</p>
 
-            <a class="btn" href="https://github.com/DanielFrancoFlores/practica-web-github-pages" target="_blank">
-                Ver en GitHub
+            <a class="btn" href="https://github.com/DanielFrancoFlores" target="_blank">
+                Mi GitHub
             </a>
         </div>
 
     </div>
 
     <footer>
-        © 2025 - Creado por Lidia como práctica de despliegue web
+        © 2025 - Página animada creada por Daniel  
     </footer>
 
 </body>
